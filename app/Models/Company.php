@@ -29,4 +29,8 @@ class Company extends Model
             'is_verified' => 'boolean',
         ];
     }
+    public function jobPostings(): HasMany
+{
+    return $this->hasMany(JobPosting::class);
+}
 }
