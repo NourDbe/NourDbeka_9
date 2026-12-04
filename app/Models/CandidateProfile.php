@@ -30,9 +30,12 @@ class CandidateProfile extends Model
     }
 
     public function skills(): BelongsToMany
-    {
-        return $this->belongsToMany(Skill::class);
-    }
+{
+    return $this->belongsToMany(
+        Skill::class,
+        'candidate_profile_skill'
+    )->withTimestamps();
+}
 
     public function attachments(): MorphMany
     {
