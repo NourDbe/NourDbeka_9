@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CandidateProfile extends Model
 {
@@ -41,4 +42,8 @@ class CandidateProfile extends Model
     {
         return $this->morphMany(Attachment::class, 'attachable');
     }
+    public function applications(): HasMany
+{
+    return $this->hasMany(JobApplication::class);
+}
 }

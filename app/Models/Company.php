@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+
 
 class Company extends Model
 {
@@ -32,5 +34,13 @@ class Company extends Model
     public function jobPostings(): HasMany
 {
     return $this->hasMany(JobPosting::class);
+}
+public function users(): HasMany
+{
+    return $this->hasMany(User::class);
+}
+public function auditLogs(): MorphMany
+{
+    return $this->morphMany(AuditLog::class, 'auditable');
 }
 }
