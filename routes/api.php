@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\JobPostingController;
 use App\Http\Controllers\Api\V1\AuthController;
 
 
+
 Route::prefix('v1')->group(function () {
 
     Route::get('/health', function () {
@@ -31,5 +32,9 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 });
-
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/jobs', [JobPostingController::class, 'store']);
+    Route::put('/jobs/{jobPosting}', [JobPostingController::class, 'update']);
+    Route::delete('/jobs/{jobPosting}', [JobPostingController::class, 'destroy']);
+});
 });

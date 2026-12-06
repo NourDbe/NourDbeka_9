@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use App\Http\Resources\JobPostingResource;
 use App\Http\Requests\JobSearchRequest;
 use App\Services\JobSearchService;
+use App\Http\Requests\StoreJobPostingRequest;
+use App\Http\Requests\UpdateJobPostingRequest;
 
 class JobPostingController extends ApiController
 {
@@ -43,6 +45,60 @@ public function search(
     return $this->success(
         JobPostingResource::collection($jobs),
         'Jobs search completed successfully'
+    );
+}
+public function store(StoreJobPostingRequest $request)
+{
+    $this->authorize('create', JobPosting::class);
+
+    $user = $request->user();
+
+    $jobPosting = $user->company->jobPostings()->create(
+        $request->safe()->except('skills')
+    );
+
+    if ($request->filled('skills')) {
+        $jobPosting->skills()->sync($request->validated('skills'));
+    }
+
+    return $this->success(
+        new JobPostingResource($jobPosting->load(['company', 'skills'])),
+        'Job posting created successfully',
+        201
+    );
+}
+
+public function update(
+    UpdateJobPostingRequest $request,
+    JobPosting $jobPosting
+) {
+    $this->authorize('update', $jobPosting);
+
+    $jobPosting->update(
+        $request->safe()->except('skills')
+    );
+
+    if ($request->has('skills')) {
+        $jobPosting->skills()->sync(
+            $request->validated('skills') ?? []
+        );
+    }
+
+    return $this->success(
+        new JobPostingResource($jobPosting->load(['company', 'skills'])),
+        'Job posting updated successfully'
+    );
+}
+
+public function destroy(JobPosting $jobPosting)
+{
+    $this->authorize('delete', $jobPosting);
+
+    $jobPosting->delete();
+
+    return $this->success(
+        null,
+        'Job posting deleted successfully'
     );
 }
 }
