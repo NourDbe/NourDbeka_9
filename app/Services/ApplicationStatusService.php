@@ -4,43 +4,79 @@ namespace App\Services;
 
 use App\Enums\ApplicationStatus;
 use App\Models\JobApplication;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class ApplicationStatusService
 {
+    private array $allowedTransitions = [
+        'submitted' => [
+            'under_review',
+        ],
+        'under_review' => [
+            'interview',
+            'rejected',
+        ],
+        'interview' => [
+            'accepted',
+            'rejected',
+        ],
+    ];
+
     public function update(
         JobApplication $application,
         ApplicationStatus $newStatus
     ): JobApplication {
-        $allowedTransitions = [
-            ApplicationStatus::SUBMITTED->value => [
-                ApplicationStatus::UNDER_REVIEW,
-            ],
+        return DB::transaction(function () use (
+            $application,
+            $newStatus
+        ) {
+            $application = JobApplication::query()
+                ->lockForUpdate()
+                ->findOrFail($application->id);
 
-            ApplicationStatus::UNDER_REVIEW->value => [
-                ApplicationStatus::INTERVIEW,
-                ApplicationStatus::REJECTED,
-            ],
+            $oldStatus = $application->status;
 
-            ApplicationStatus::INTERVIEW->value => [
-                ApplicationStatus::ACCEPTED,
-                ApplicationStatus::REJECTED,
-            ],
-        ];
+            if (! $oldStatus) {
+                throw ValidationException::withMessages([
+                    'status' => ['Current application status is invalid.'],
+                ]);
+            }
 
-        $currentStatus = $application->status;
+            if (
+                ! in_array(
+                    $newStatus->value,
+                    $this->allowedTransitions[$oldStatus->value] ?? [],
+                    true
+                )
+            ) {
+                throw ValidationException::withMessages([
+                    'status' => [
+                        "Cannot change application status from {$oldStatus->value} to {$newStatus->value}.",
+                    ],
+                ]);
+            }
 
-        $allowed = $allowedTransitions[$currentStatus->value] ?? [];
+            $application->status = $newStatus;
+            $application->save();
 
-        if (! in_array($newStatus, $allowed, true)) {
-            throw ValidationException::withMessages([
-                'status' => 'This status transition is not allowed.',
+            $application->auditLogs()->create([
+                'user_id' => Auth::id(),
+                'action' => 'application_status_updated',
+                'old_values' => [
+                    'status' => $oldStatus->value,
+                ],
+                'new_values' => [
+                    'status' => $newStatus->value,
+                ],
+                'ip_address' => request()->ip(),
             ]);
-        }
 
-        $application->status = $newStatus;
-        $application->save();
-
-        return $application;
+            return $application->fresh([
+                'jobPosting',
+                'candidateProfile',
+            ]);
+        });
     }
 }
