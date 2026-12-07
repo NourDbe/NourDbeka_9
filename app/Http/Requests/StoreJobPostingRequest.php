@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\UserRole;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreJobPostingRequest extends FormRequest
@@ -13,7 +14,7 @@ class StoreJobPostingRequest extends FormRequest
 
     public function rules(): array
     {
-        return [
+        $rules = [
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'requirements' => ['nullable', 'string'],
@@ -25,7 +26,6 @@ class StoreJobPostingRequest extends FormRequest
                 'min:0',
                 'gte:salary_min',
             ],
-
             'salary_currency' => ['required', 'string', 'size:3'],
 
             'city' => ['nullable', 'string', 'max:100'],
@@ -43,7 +43,38 @@ class StoreJobPostingRequest extends FormRequest
             ],
 
             'skills' => ['nullable', 'array'],
-            'skills.*' => ['integer', 'exists:skills,id'],
+            'skills.*' => [
+                'integer',
+                'distinct',
+                'exists:skills,id',
+            ],
+        ];
+
+        // المدير يستطيع تحديد الشركة التي ستُنشر الوظيفة باسمها.
+        if ($this->user()?->role === UserRole::ADMIN) {
+            $rules['company_id'] = [
+                'required',
+                'integer',
+                'exists:companies,id',
+            ];
+        }
+
+        return $rules;
+    }
+
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'عنوان الوظيفة مطلوب.',
+            'description.required' => 'وصف الوظيفة مطلوب.',
+            'salary_max.gte' => 'الراتب الأعلى يجب ألا يقل عن الراتب الأدنى.',
+            'salary_currency.size' => 'رمز العملة يجب أن يتكون من 3 أحرف.',
+            'employment_type.in' => 'نوع التوظيف غير صالح.',
+            'application_deadline.after' => 'موعد التقديم يجب أن يكون في المستقبل.',
+            'skills.*.exists' => 'إحدى المهارات المحددة غير موجودة.',
+            'skills.*.distinct' => 'لا يمكن تكرار المهارة نفسها.',
+            'company_id.required' => 'يجب تحديد الشركة.',
+            'company_id.exists' => 'الشركة المحددة غير موجودة.',
         ];
     }
 }

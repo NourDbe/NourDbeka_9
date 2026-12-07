@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Enums\UserRole;
 use App\Models\JobApplication;
 use App\Models\User;
+use App\Models\JobPosting;
 
 class JobApplicationPolicy
 {
@@ -43,4 +44,10 @@ class JobApplicationPolicy
         return $user->role === UserRole::CANDIDATE
             && $application->candidateProfile?->user_id === $user->id;
     }
+    public function create(User $user, JobPosting $jobPosting): bool
+{
+    return $user->role === UserRole::CANDIDATE
+        && $user->candidateProfile()->exists()
+        && $jobPosting->status === \App\Enums\JobStatus::PUBLISHED;
+}
 }

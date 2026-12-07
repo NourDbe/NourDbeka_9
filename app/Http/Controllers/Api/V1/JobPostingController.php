@@ -10,6 +10,8 @@ use App\Http\Requests\JobSearchRequest;
 use App\Services\JobSearchService;
 use App\Http\Requests\StoreJobPostingRequest;
 use App\Http\Requests\UpdateJobPostingRequest;
+use App\Models\Company;
+use App\Enums\UserRole;
 
 class JobPostingController extends ApiController
 {
@@ -47,15 +49,28 @@ public function search(
         'Jobs search completed successfully'
     );
 }
+
+
 public function store(StoreJobPostingRequest $request)
 {
     $this->authorize('create', JobPosting::class);
 
     $user = $request->user();
+    $data = $request->safe()->except(['skills', 'company_id']);
 
-    $jobPosting = $user->company->jobPostings()->create(
-        $request->safe()->except('skills')
-    );
+    if ($user->role === UserRole::ADMIN) {
+        $company = Company::findOrFail(
+            $request->validated('company_id')
+        );
+    } else {
+        $company = $user->company;
+
+        if (! $company) {
+            return $this->error('Company not found', 403);
+        }
+    }
+
+    $jobPosting = $company->jobPostings()->create($data);
 
     if ($request->filled('skills')) {
         $jobPosting->skills()->sync($request->validated('skills'));

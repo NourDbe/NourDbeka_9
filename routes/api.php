@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\JobPostingController;
 use App\Http\Controllers\Api\V1\AuthController;
-
+use App\Http\Controllers\Api\V1\JobApplicationController;
 
 
 Route::prefix('v1')->group(function () {
@@ -36,5 +36,30 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/jobs', [JobPostingController::class, 'store']);
     Route::put('/jobs/{jobPosting}', [JobPostingController::class, 'update']);
     Route::delete('/jobs/{jobPosting}', [JobPostingController::class, 'destroy']);
+});
+
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/applications', [JobApplicationController::class, 'index']);
+
+    Route::post('/jobs/{jobPosting}/applications', [
+        JobApplicationController::class,
+        'store'
+    ]);
+
+    Route::get('/applications/{jobApplication}', [
+        JobApplicationController::class,
+        'show'
+    ]);
+
+    Route::patch('/applications/{jobApplication}/status', [
+        JobApplicationController::class,
+        'updateStatus'
+    ]);
+
+    Route::patch('/applications/{jobApplication}/withdraw', [
+        JobApplicationController::class,
+        'withdraw'
+    ]);
 });
 });
