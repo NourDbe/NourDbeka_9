@@ -8,9 +8,9 @@ use Illuminate\Foundation\Http\FormRequest;
 class StoreJobPostingRequest extends FormRequest
 {
     public function authorize(): bool
-    {
-        return $this->user() !== null;
-    }
+{
+    return $this->user()?->can('create', \App\Models\JobPosting::class) ?? false;
+}
 
     public function rules(): array
     {
