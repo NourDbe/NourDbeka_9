@@ -4,43 +4,55 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Enums\ApplicationStatus;
 use App\Enums\UserRole;
-use App\Models\JobApplication;
-use App\Models\JobPosting;
 use App\Http\Requests\StoreJobApplicationRequest;
 use App\Http\Requests\UpdateApplicationStatusRequest;
-use Illuminate\Http\Request;
+use App\Http\Resources\JobApplicationResource;
+use App\Models\JobApplication;
+use App\Models\JobPosting;
 use App\Services\ApplicationStatusService;
+use Illuminate\Http\Request;
 
 class JobApplicationController extends ApiController
 {
-    // عرض الطلبات حسب صلاحية المستخدم
+    /**
+     * Display applications according to the authenticated user's role.
+     */
     public function index(Request $request)
     {
         $user = $request->user();
 
-        $query = JobApplication::with([
-            'jobPosting',
-            'candidateProfile.user',
-        ]);
+        $query = JobApplication::withDetails();
 
         if ($user->role === UserRole::CANDIDATE) {
-            $query->where('candidate_profile_id',
-                $user->candidateProfile?->id ?? 0
-            );
+            $profileId = $user->candidateProfile?->id;
+
+            if (! $profileId) {
+                return $this->error('Candidate profile not found', 404);
+            }
+
+            $query->forCandidate($profileId);
         } elseif ($user->role === UserRole::COMPANY) {
-            $query->whereHas('jobPosting', function ($q) use ($user) {
-                $q->where('company_id', $user->company_id);
-            });
+            if (! $user->company_id) {
+                return $this->error('Company not found', 403);
+            }
+
+            $query->forCompany($user->company_id);
         } elseif ($user->role !== UserRole::ADMIN) {
             return $this->error('Unauthorized', 403);
         }
 
-        $applications = $query->latest()->paginate(10);
+        $applications = $query
+            ->latest()
+            ->paginate(10);
 
-        return $this->success($applications);
+        return $this->success(
+            JobApplicationResource::collection($applications)
+        );
     }
 
-    // تقديم طلب توظيف
+    /**
+     * Submit a job application.
+     */
     public function store(
         StoreJobApplicationRequest $request,
         JobPosting $jobPosting
@@ -52,72 +64,105 @@ class JobApplicationController extends ApiController
 
         if (
             $jobPosting->application_deadline &&
-            $jobPosting->application_deadline->isPast()
+            $jobPosting->application_deadline->lt(today())
         ) {
-            return $this->error('Application deadline has passed', 422);
+            return $this->error(
+                'Application deadline has passed',
+                422
+            );
         }
 
         $candidateProfile = $request->user()->candidateProfile;
+
+        if (! $candidateProfile) {
+            return $this->error('Candidate profile not found', 404);
+        }
 
         $alreadyApplied = $candidateProfile->applications()
             ->where('job_posting_id', $jobPosting->id)
             ->exists();
 
         if ($alreadyApplied) {
-            return $this->error('You have already applied for this job', 409);
+            return $this->error(
+                'You have already applied for this job',
+                409
+            );
         }
 
         $application = new JobApplication();
 
         $application->job_posting_id = $jobPosting->id;
         $application->cover_letter = $request->validated('cover_letter');
+        $application->status = ApplicationStatus::SUBMITTED;
+        $application->applied_at = now();
 
         $candidateProfile->applications()->save($application);
 
+        $application->load([
+            'jobPosting:id,company_id,title,slug,city,country',
+            'candidateProfile:id,user_id,headline,city,country',
+            'candidateProfile.user:id,name',
+        ]);
+
         return $this->success(
-            $application->load('jobPosting'),
+            new JobApplicationResource($application),
             'Application submitted successfully',
             201
         );
     }
 
-    // عرض طلب محدد
+    /**
+     * Display a specific application.
+     */
     public function show(JobApplication $jobApplication)
     {
         $this->authorize('view', $jobApplication);
 
+        $jobApplication->load([
+            'jobPosting:id,company_id,title,slug,city,country',
+            'candidateProfile:id,user_id,headline,city,country',
+            'candidateProfile.user:id,name',
+        ]);
+
         return $this->success(
-            $jobApplication->load([
-                'jobPosting',
-                'candidateProfile.user',
-            ])
+            new JobApplicationResource($jobApplication)
         );
     }
 
-    // تحديث حالة الطلب
+    /**
+     * Update application status.
+     */
     public function updateStatus(
-    UpdateApplicationStatusRequest $request,
-    JobApplication $jobApplication,
-    ApplicationStatusService $statusService
-) {
-    $this->authorize('updateStatus', $jobApplication);
+        UpdateApplicationStatusRequest $request,
+        JobApplication $jobApplication,
+        ApplicationStatusService $statusService
+    ) {
+        $this->authorize('updateStatus', $jobApplication);
 
-    $newStatus = ApplicationStatus::from(
-        $request->validated('status')
-    );
+        $newStatus = ApplicationStatus::from(
+            $request->validated('status')
+        );
 
-    $application = $statusService->update(
-        $jobApplication,
-        $newStatus
-    );
+        $application = $statusService->update(
+            $jobApplication,
+            $newStatus
+        );
 
-    return $this->success(
-        $application,
-        'Application status updated successfully'
-    );
-}
+        $application->load([
+            'jobPosting:id,company_id,title,slug,city,country',
+            'candidateProfile:id,user_id,headline,city,country',
+            'candidateProfile.user:id,name',
+        ]);
 
-    // سحب طلب التوظيف
+        return $this->success(
+            new JobApplicationResource($application),
+            'Application status updated successfully'
+        );
+    }
+
+    /**
+     * Withdraw an application.
+     */
     public function withdraw(JobApplication $jobApplication)
     {
         $this->authorize('withdraw', $jobApplication);
@@ -125,6 +170,7 @@ class JobApplicationController extends ApiController
         if (in_array($jobApplication->status, [
             ApplicationStatus::ACCEPTED,
             ApplicationStatus::REJECTED,
+            ApplicationStatus::WITHDRAWN,
         ], true)) {
             return $this->error(
                 'This application can no longer be withdrawn',
@@ -132,11 +178,18 @@ class JobApplicationController extends ApiController
             );
         }
 
-        $jobApplication->status = ApplicationStatus::WITHDRAWN;
-        $jobApplication->save();
+        $jobApplication->update([
+            'status' => ApplicationStatus::WITHDRAWN,
+        ]);
+
+        $jobApplication->load([
+            'jobPosting:id,company_id,title,slug,city,country',
+            'candidateProfile:id,user_id,headline,city,country',
+            'candidateProfile.user:id,name',
+        ]);
 
         return $this->success(
-            $jobApplication->fresh(),
+            new JobApplicationResource($jobApplication),
             'Application withdrawn successfully'
         );
     }
