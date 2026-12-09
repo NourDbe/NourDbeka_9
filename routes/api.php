@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\JobPostingController;
 use App\Http\Controllers\Api\V1\JobApplicationController;
 use App\Http\Controllers\Api\V1\AttachmentController;
+use App\Http\Controllers\Api\V1\CompanyVerificationController;
 
 Route::prefix('v1')->group(function () {
 
@@ -23,6 +24,11 @@ Route::prefix('v1')->group(function () {
 
     Route::post('/login', [AuthController::class, 'login'])
         ->middleware('throttle:login');
+
+        Route::patch(
+    '/companies/{company}/verification',
+    [CompanyVerificationController::class, 'update']
+);
 
     // Public Job Routes
     Route::get('/jobs', [JobPostingController::class, 'index']);
