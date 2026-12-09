@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Enums\ApplicationStatus;
 use App\Enums\UserRole;
+use App\Events\JobApplicationSubmitted;
 use App\Http\Requests\StoreJobApplicationRequest;
 use App\Http\Requests\UpdateApplicationStatusRequest;
 use App\Http\Resources\JobApplicationResource;
@@ -12,11 +13,9 @@ use App\Models\JobPosting;
 use App\Services\ApplicationStatusService;
 use Illuminate\Http\Request;
 
+
 class JobApplicationController extends ApiController
 {
-    /**
-     * Display applications according to the authenticated user's role.
-     */
     public function index(Request $request)
     {
         $user = $request->user();
@@ -41,18 +40,13 @@ class JobApplicationController extends ApiController
             return $this->error('Unauthorized', 403);
         }
 
-        $applications = $query
-            ->latest()
-            ->paginate(10);
+        $applications = $query->latest()->paginate(10);
 
         return $this->success(
             JobApplicationResource::collection($applications)
         );
     }
 
-    /**
-     * Submit a job application.
-     */
     public function store(
         StoreJobApplicationRequest $request,
         JobPosting $jobPosting
@@ -66,10 +60,7 @@ class JobApplicationController extends ApiController
             $jobPosting->application_deadline &&
             $jobPosting->application_deadline->lt(today())
         ) {
-            return $this->error(
-                'Application deadline has passed',
-                422
-            );
+            return $this->error('Application deadline has passed', 422);
         }
 
         $candidateProfile = $request->user()->candidateProfile;
@@ -98,6 +89,11 @@ class JobApplicationController extends ApiController
 
         $candidateProfile->applications()->save($application);
 
+        JobApplicationSubmitted::dispatch($application->id);
+
+        // Dispatch only after the application has been saved.
+        JobApplicationSubmitted::dispatch($application->id);
+
         $application->load([
             'jobPosting:id,company_id,title,slug,city,country',
             'candidateProfile:id,user_id,headline,city,country',
@@ -111,9 +107,6 @@ class JobApplicationController extends ApiController
         );
     }
 
-    /**
-     * Display a specific application.
-     */
     public function show(JobApplication $jobApplication)
     {
         $this->authorize('view', $jobApplication);
@@ -129,9 +122,6 @@ class JobApplicationController extends ApiController
         );
     }
 
-    /**
-     * Update application status.
-     */
     public function updateStatus(
         UpdateApplicationStatusRequest $request,
         JobApplication $jobApplication,
@@ -160,9 +150,6 @@ class JobApplicationController extends ApiController
         );
     }
 
-    /**
-     * Withdraw an application.
-     */
     public function withdraw(JobApplication $jobApplication)
     {
         $this->authorize('withdraw', $jobApplication);
