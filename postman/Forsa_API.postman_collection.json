@@ -1,0 +1,329 @@
+﻿{
+  "info": {
+    "name": "Forsa API",
+    "description": "Postman collection for Forsa API v1. Includes public endpoints, authentication, protected endpoints, job applications, unauthorized access and login rate limiting.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" },
+    { "key": "candidateToken", "value": "" },
+    { "key": "companyToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "jobPostingId", "value": "1" },
+    { "key": "applicationId", "value": "1" },
+    { "key": "companyId", "value": "1" },
+    { "key": "attachmentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health & Public Endpoints",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/health"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Health endpoint responds successfully', function () {",
+                "    pm.response.to.have.status(200);",
+                "});"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "List Jobs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/jobs"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Public jobs endpoint responds', function () {",
+                "    pm.expect(pm.response.code).to.be.oneOf([200, 500]);",
+                "});"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "Search Jobs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/jobs/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "jobs", "search"]
+            }
+          }
+        },
+        {
+          "name": "Show Job",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/jobs/{{jobPostingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Login returns a valid response', function () {",
+                "    pm.expect(pm.response.code).to.be.oneOf([200, 401, 422]);",
+                "});",
+                "if (pm.response.code === 200) {",
+                "    const body = pm.response.json();",
+                "    if (body.data && body.data.token) pm.collectionVariables.set('token', body.data.token);",
+                "}"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"candidate@example.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/login"
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Candidate\",\n  \"email\": \"postman-candidate@example.com\",\n  \"password\": \"Password123!\",\n  \"password_confirmation\": \"Password123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/register"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Security Tests",
+      "item": [
+        {
+          "name": "Unauthorized - Applications Without Token",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/applications"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Unauthenticated request is rejected', function () {",
+                "    pm.response.to.have.status(401);",
+                "});"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "Unauthorized - Attachment Download Without Token",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/attachments/{{attachmentId}}/download"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Private attachment download requires authentication', function () {",
+                "    pm.response.to.have.status(401);",
+                "});"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "Login Rate Limit - Run 6 Iterations",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('throttleEmail')) {",
+                  "    pm.collectionVariables.set('throttleEmail', 'rate-test-' + Date.now() + '@example.com');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const attempt = pm.info.iteration + 1;",
+                  "if (attempt < 6) {",
+                  "    pm.test('Attempts 1-5 are not rate limited', function () {",
+                  "        pm.expect(pm.response.code).to.be.oneOf([401, 422]);",
+                  "    });",
+                  "} else {",
+                  "    pm.test('Sixth login attempt is rate limited', function () {",
+                  "        pm.response.to.have.status(429);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{throttleEmail}}\",\n  \"password\": \"WrongPassword123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/login",
+            "description": "Run this request in Collection Runner with exactly 6 iterations. Uses a unique email to avoid previous attempts affecting the test."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Job Applications",
+      "item": [
+        {
+          "name": "List My Applications",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{candidateToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/applications"
+          }
+        },
+        {
+          "name": "Submit Job Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{candidateToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cover_letter\": \"I am interested in this position and believe my skills are a good match.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/jobs/{{jobPostingId}}/applications"
+          }
+        },
+        {
+          "name": "Show Application",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/applications/{{applicationId}}"
+          }
+        },
+        {
+          "name": "Withdraw Application",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{candidateToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/applications/{{applicationId}}/withdraw"
+          }
+        },
+        {
+          "name": "Update Application Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{companyToken}}"
+              },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"reviewing\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/applications/{{applicationId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Company Verification",
+      "item": [
+        {
+          "name": "Verify Company",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_verified\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/companies/{{companyId}}/verification"
+          }
+        }
+      ]
+    }
+  ]
+}

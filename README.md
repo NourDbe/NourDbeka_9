@@ -1,58 +1,311 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+Forsa — Job Board REST API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A secure RESTful Job Board API built with Laravel 13. Forsa connects companies with candidates and provides job publishing, job searching, candidate profiles, job applications, CV uploads, and application management.
 
-## About Laravel
+Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Token-based authentication using Laravel Sanctum.
+- Role-based access control: Admin, Company, Candidate.
+- Company profiles and admin verification.
+- Job posting management and job expiration.
+- Candidate profiles and skills management.
+- Job search and filtering.
+- Job applications with controlled status transitions.
+- Private CV uploads and file-scanning integration.
+- Audit logging.
+- Queued application notifications.
+- Weekly company activity digests.
+- Rate limiting and security headers.
+- Automated feature and unit tests.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Technology Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Technology| Purpose
+PHP 8.3+| Backend language
+Laravel 13| Application framework
+MySQL| Relational database
+Laravel Sanctum| API authentication
+Redis / Predis| Redis connectivity
+Laravel Horizon| Redis queue monitoring
+ClamAV| Antivirus integration
+PHPUnit / Laravel Testing| Automated testing
 
-## Learning Laravel
+Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.3 or later.
+- Composer.
+- MySQL.
+- Required PHP extensions for Laravel.
+- Redis server for Redis-based queue processing and Horizon.
+- ClamAV daemon for actual antivirus scanning.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Installation
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. Clone the repository
 
-## Agentic Development
+git clone https://github.com/NourDbe/NourDbeka_9.git
+cd NourDbeka_9
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+2. Install dependencies
 
-```bash
-composer require laravel/boost --dev
+composer install
 
-php artisan boost:install
-```
+3. Configure environment
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+cp .env.example .env
+php artisan key:generate
 
-## Contributing
+Update the ".env" file with your local database and service configuration.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Example:
 
-## Code of Conduct
+APP_NAME=Forsa
+APP_ENV=local
+APP_DEBUG=true
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=forsa
+DB_USERNAME=root
+DB_PASSWORD=
 
-## Security Vulnerabilities
+QUEUE_CONNECTION=database
+CACHE_STORE=database
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+REDIS_CLIENT=predis
+REDIS_HOST=127.0.0.1
+REDIS_PORT=6379
 
-## License
+CLAMAV_HOST=127.0.0.1
+CLAMAV_PORT=3310
+CLAMAV_TIMEOUT=10
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Do not commit the real ".env" file or production credentials.
+
+4. Create the database
+
+Create a MySQL database named "forsa", or configure another database name in ".env".
+
+Run migrations:
+
+php artisan migrate
+
+5. Start the application
+
+php artisan serve
+
+The API is available at:
+
+http://127.0.0.1:8000
+
+Queue, Redis, and Horizon
+
+The project includes queued notification processing and Laravel Horizon integration.
+
+Current default configuration
+
+The default local configuration uses:
+
+QUEUE_CONNECTION=database
+CACHE_STORE=database
+
+The database queue can be processed using:
+
+php artisan queue:work database --queue=notifications
+
+This worker processes queued notification jobs assigned to the "notifications" queue.
+
+Redis configuration
+
+Redis connectivity is configured through Predis:
+
+REDIS_CLIENT=predis
+REDIS_HOST=127.0.0.1
+REDIS_PORT=6379
+
+Redis must be running before using Redis-backed queues or cache.
+
+To use Redis for queues, configure:
+
+QUEUE_CONNECTION=redis
+
+Then clear cached configuration:
+
+php artisan config:clear
+
+Horizon
+
+Laravel Horizon is installed and configured.
+
+Install Horizon assets/configuration if setting up a fresh environment:
+
+php artisan horizon:install
+
+Check its status:
+
+php artisan horizon:status
+
+Start Horizon in a compatible Linux or Unix environment:
+
+php artisan horizon
+
+Platform note: Horizon requires PCNTL functionality. The development environment used for this project is Windows PHP without PCNTL, so Horizon runtime execution was not verified locally. Use a compatible Linux deployment environment to run Horizon.
+
+Scheduled Commands
+
+The application provides two scheduled commands:
+
+Command| Purpose
+"jobs:expire"| Expires published jobs whose application deadlines have passed.
+"companies:weekly-digest"| Sends weekly activity summaries to companies.
+
+Run commands manually:
+
+php artisan jobs:expire
+php artisan companies:weekly-digest
+
+Run the Laravel scheduler locally:
+
+php artisan schedule:work
+
+For production, configure the system cron scheduler to execute Laravel's scheduler every minute:
+
+* * * * * cd /path/to/project && php artisan schedule:run >> /dev/null 2>&1
+
+Security Policies
+
+Security Control| Implementation
+Authentication| Laravel Sanctum
+Authorization| Role-based policies
+Login rate limit| 5 requests per minute, keyed by email and IP
+Registration rate limit| 3 requests per minute, keyed by IP
+CV upload validation| PDF MIME type and file signature validation
+File scanning| ClamAV integration through INSTREAM protocol
+Scan failure handling| Fail-closed: upload rejected if scanning fails
+File storage| Private disk with generated UUID filenames
+Mass assignment protection| Controlled model fillable attributes and validated requests
+Audit logging| Records relevant actions and changes
+Security headers| "nosniff", "DENY", strict referrer policy, permissions policy, private no-store
+Application integrity| Foreign keys and unique database constraints
+
+File Scanning Deployment Note
+
+The application includes both basic PDF validation and a ClamAV scanner implementation.
+
+The ClamAV daemon must be installed, configured, and running in the deployment environment. A configured host and port alone do not prove that antivirus scanning is operational.
+
+API Authentication
+
+Most protected endpoints require a Sanctum bearer token.
+
+Example:
+
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Accept: application/json
+
+Testing
+
+Run the complete test suite:
+
+php artisan test
+
+Run tests with coverage:
+
+php artisan test --coverage
+
+Run a specific test:
+
+php artisan test --filter=HorizonAccessTest
+
+Latest Verified Test Results
+
+Metric| Result
+Tests passed| 69
+Assertions| 184
+Overall line coverage| 71.7%
+
+Selected Coverage
+
+Component| Coverage
+ApplicationStatusService| 92.5%
+AttachmentService| 84.5%
+BasicFileScanner| 80.0%
+ClamAvFileScanner| 89.8%
+JobSearchService| 100%
+AttachmentPolicy| 81.3%
+CompanyPolicy| 100%
+JobApplicationPolicy| 94.4%
+JobPostingPolicy| 100%
+ExpireJobPostings| 100%
+SendWeeklyCompanyDigest| 100%
+HorizonServiceProvider| 100%
+
+The specified Services, Operations, and Policies coverage target is at least 75%. Overall project coverage is reported separately.
+
+Postman Collection
+
+The "postman/" directory contains the API collection used to test core workflows and security scenarios.
+
+The collection should include:
+
+- Authentication and unauthorized access.
+- Job posting and job searching.
+- Candidate application submission.
+- Application status management.
+- Company verification authorization.
+- Rate-limit exceeded scenarios.
+- Rejected file upload scenarios.
+
+Import the collection into Postman and configure the API base URL and authentication token as needed.
+
+Project Structure
+
+app/
+  Contracts/
+  Console/
+  Enums/
+  Events/
+  Http/
+    Controllers/
+    Middleware/
+    Requests/
+    Resources/
+  Listeners/
+  Models/
+  Notifications/
+  Observers/
+  Policies/
+  Providers/
+  Services/
+
+bootstrap/
+config/
+database/
+routes/
+tests/
+postman/
+ANALYSIS.md
+README.md
+
+Documentation
+
+See "ANALYSIS.md" (ANALYSIS.md) for:
+
+- Security analysis.
+- Role-based access control matrix.
+- Entity Relationship Diagram.
+- Business rules.
+- Job posting lifecycle.
+- Job application lifecycle.
+- Architecture and design decisions.
+
+Important Notes
+
+- Never commit ".env", credentials, access tokens, or other secrets.
+- The "vendor/" directory is installed through Composer and should not be committed.
+- Redis connectivity, Horizon runtime, and ClamAV runtime are separate deployment concerns and must be verified independently.
+- The project is an API backend; no frontend interface is included.
+
+
+Repository: "NourDbeka_9" (https://github.com/NourDbe/NourDbeka_9)
