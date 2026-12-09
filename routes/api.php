@@ -1,65 +1,76 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\V1\JobPostingController;
-use App\Http\Controllers\Api\V1\AuthController;
-use App\Http\Controllers\Api\V1\JobApplicationController;
 
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\JobPostingController;
+use App\Http\Controllers\Api\V1\JobApplicationController;
+use App\Http\Controllers\Api\V1\AttachmentController;
 
 Route::prefix('v1')->group(function () {
 
+    // Health Check
     Route::get('/health', function () {
         return response()->json([
             'success' => true,
-            'message' => 'Forsa API is running',
-            'version' => '1.0.0',
+            'message' => 'Forsa API is running.',
         ]);
     });
+
+    // Authentication
+    Route::post('/register', [AuthController::class, 'register'])
+        ->middleware('throttle:register');
+
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:login');
+
+    // Public Job Routes
     Route::get('/jobs', [JobPostingController::class, 'index']);
 
     Route::get('/jobs/search', [JobPostingController::class, 'search']);
 
     Route::get('/jobs/{jobPosting}', [JobPostingController::class, 'show']);
 
-    // Public authentication routes
-Route::post('/register', [AuthController::class, 'register'])
-    ->middleware('throttle:register');
+    // Protected Routes
+    Route::middleware('auth:sanctum')->group(function () {
 
-Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('throttle:login');
+        // Authentication
+        Route::post('/logout', [AuthController::class, 'logout']);
 
-// Protected authentication routes
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout']);
-});
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/jobs', [JobPostingController::class, 'store']);
-    Route::put('/jobs/{jobPosting}', [JobPostingController::class, 'update']);
-    Route::delete('/jobs/{jobPosting}', [JobPostingController::class, 'destroy']);
-});
+        // Job Management
+        Route::post('/jobs', [JobPostingController::class, 'store']);
 
+        Route::put('/jobs/{jobPosting}', [JobPostingController::class, 'update']);
 
-Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/applications', [JobApplicationController::class, 'index']);
+        Route::delete('/jobs/{jobPosting}', [JobPostingController::class, 'destroy']);
 
-    Route::post('/jobs/{jobPosting}/applications', [
-        JobApplicationController::class,
-        'store'
-    ]);
+        // Job Applications
+        Route::get('/applications', [JobApplicationController::class, 'index']);
 
-    Route::get('/applications/{jobApplication}', [
-        JobApplicationController::class,
-        'show'
-    ]);
+        Route::post(
+            '/jobs/{jobPosting}/applications',
+            [JobApplicationController::class, 'store']
+        );
 
-    Route::patch('/applications/{jobApplication}/status', [
-        JobApplicationController::class,
-        'updateStatus'
-    ]);
+        Route::get(
+            '/applications/{application}',
+            [JobApplicationController::class, 'show']
+        );
 
-    Route::patch('/applications/{jobApplication}/withdraw', [
-        JobApplicationController::class,
-        'withdraw'
-    ]);
-});
+        Route::patch(
+            '/applications/{application}/status',
+            [JobApplicationController::class, 'updateStatus']
+        );
+
+        Route::patch(
+            '/applications/{application}/withdraw',
+            [JobApplicationController::class, 'withdraw']
+        );
+
+        // Private Attachments
+        Route::get(
+            '/attachments/{attachment}/download',
+            [AttachmentController::class, 'download']
+        );
+    });
 });
