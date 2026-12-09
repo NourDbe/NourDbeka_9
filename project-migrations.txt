@@ -1,0 +1,370 @@
+﻿
+========== 2026_12_04_213801_create_companies_table.php ==========
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+{
+    Schema::create('companies', function (Blueprint $table) {
+        $table->id();
+
+        $table->string('name');
+        $table->string('slug')->unique();
+
+        $table->text('description')->nullable();
+        $table->string('industry')->nullable();
+
+        $table->string('website')->nullable();
+        $table->string('email')->nullable();
+        $table->string('phone')->nullable();
+
+        $table->string('address')->nullable();
+        $table->string('city')->nullable();
+        $table->string('country')->default('Syria');
+
+        $table->boolean('is_verified')->default(false);
+
+        $table->timestamps();
+        $table->softDeletes();
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('companies');
+    }
+};
+
+========== 2026_12_04_214143_create_candidate_profiles_table.php ==========
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+  public function up(): void
+{
+    Schema::create('candidate_profiles', function (Blueprint $table) {
+        $table->id();
+
+        $table->foreignId('user_id')
+            ->unique()
+            ->constrained()
+            ->cascadeOnDelete();
+
+        $table->string('headline')->nullable();
+        $table->text('bio')->nullable();
+
+        $table->unsignedTinyInteger('years_of_experience')
+            ->default(0);
+
+        $table->string('education')->nullable();
+        $table->string('city')->nullable();
+        $table->string('country')->default('Syria');
+
+        $table->string('portfolio_url')->nullable();
+        $table->string('linkedin_url')->nullable();
+
+        $table->timestamps();
+        $table->softDeletes();
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('candidate_profiles');
+    }
+};
+
+========== 2026_12_04_215335_create_skills_table.php ==========
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+{
+    Schema::create('skills', function (Blueprint $table) {
+        $table->id();
+
+        $table->string('name')->unique();
+        $table->string('slug')->unique();
+        $table->string('category')->nullable();
+
+        $table->timestamps();
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('skills');
+    }
+};
+
+========== 2026_12_04_215448_create_candidate_profile_skill_table.php ==========
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+   public function up(): void
+{
+    Schema::create('candidate_profile_skill', function (Blueprint $table) {
+        $table->id();
+
+        $table->foreignId('candidate_profile_id')
+            ->constrained()
+            ->cascadeOnDelete();
+
+        $table->foreignId('skill_id')
+            ->constrained()
+            ->cascadeOnDelete();
+
+        $table->timestamps();
+
+        $table->unique([
+            'candidate_profile_id',
+            'skill_id'
+        ]);
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('candidate_profile_skill');
+    }
+};
+
+========== 2026_12_04_215710_create_job_postings_table.php ==========
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+   public function up(): void
+{
+    Schema::create('job_postings', function (Blueprint $table) {
+        $table->id();
+
+        $table->foreignId('company_id')
+            ->constrained()
+            ->cascadeOnDelete();
+
+        $table->string('title');
+        $table->string('slug')->unique();
+
+        $table->longText('description');
+        $table->text('requirements')->nullable();
+
+        $table->decimal('salary_min', 12, 2)->nullable();
+        $table->decimal('salary_max', 12, 2)->nullable();
+        $table->string('salary_currency', 3)->default('USD');
+
+        $table->string('city')->nullable();
+        $table->string('country')->default('Syria');
+
+        $table->string('employment_type');
+        $table->string('status')->default('draft');
+
+        $table->date('application_deadline')->nullable();
+        $table->timestamp('published_at')->nullable();
+
+        $table->timestamps();
+        $table->softDeletes();
+
+        $table->index(['status', 'application_deadline']);
+        $table->index(['city', 'employment_type']);
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('job_postings');
+    }
+};
+
+========== 2026_12_04_215956_create_job_posting_skill_table.php ==========
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+{
+    Schema::create('job_posting_skill', function (Blueprint $table) {
+        $table->id();
+
+        $table->foreignId('job_posting_id')
+            ->constrained()
+            ->cascadeOnDelete();
+
+        $table->foreignId('skill_id')
+            ->constrained()
+            ->cascadeOnDelete();
+
+        $table->timestamps();
+
+        $table->unique([
+            'job_posting_id',
+            'skill_id'
+        ]);
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('job_posting_skill');
+    }
+};
+
+========== 2026_12_05_073646_create_job_applications_table.php ==========
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+{
+    Schema::create('job_applications', function (Blueprint $table) {
+        $table->id();
+
+        $table->foreignId('job_posting_id')
+            ->constrained()
+            ->cascadeOnDelete();
+
+        $table->foreignId('candidate_profile_id')
+            ->constrained()
+            ->cascadeOnDelete();
+
+        $table->string('status')->default('submitted');
+
+        $table->text('cover_letter')->nullable();
+
+        $table->timestamp('applied_at')->useCurrent();
+
+        $table->timestamps();
+
+        $table->unique([
+            'job_posting_id',
+            'candidate_profile_id'
+        ]);
+
+        $table->index(['status', 'applied_at']);
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('job_applications');
+    }
+};
+
+========== 2026_12_05_075259_create_attachments_table.php ==========
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+{
+    Schema::create('attachments', function (Blueprint $table) {
+        $table->id();
+
+        $table->morphs('attachable');
+
+        $table->foreignId('uploaded_by')
+            ->nullable()
+            ->constrained('users')
+            ->nullOnDelete();
+
+        $table->string('original_name');
+        $table->string('file_name')->unique();
+        $table->string('disk')->default('private');
+        $table->string('path');
+        $table->string('mime_type');
+        $table->unsignedBigInteger('size');
+
+        $table->timestamps();
+
+        $table->index(['mime_type', 'created_at']);
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+{
+    Schema::dropIfExists('attachments');
+}
+};

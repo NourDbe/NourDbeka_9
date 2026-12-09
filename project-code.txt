@@ -1,0 +1,635 @@
+﻿
+========== app/Models/User.php ==========
+<?php
+
+namespace App\Models;
+
+use App\Enums\UserRole;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+
+class User extends Authenticatable
+{
+    use HasApiTokens, HasFactory, Notifiable;
+
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected $attributes = [
+        'role' => 'candidate',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'role' => UserRole::class,
+        ];
+    }
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
+    }
+
+    public function candidateProfile(): HasOne
+    {
+        return $this->hasOne(CandidateProfile::class);
+    }
+}
+
+========== app/Models/Company.php ==========
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+
+
+class Company extends Model
+{
+    use SoftDeletes;
+
+    protected $fillable = [
+        'name',
+        'slug',
+        'description',
+        'industry',
+        'website',
+        'email',
+        'phone',
+        'address',
+        'city',
+        'country',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_verified' => 'boolean',
+        ];
+    }
+    public function jobPostings(): HasMany
+{
+    return $this->hasMany(JobPosting::class);
+}
+public function users(): HasMany
+{
+    return $this->hasMany(User::class);
+}
+public function auditLogs(): MorphMany
+{
+    return $this->morphMany(AuditLog::class, 'auditable');
+}
+}
+
+========== app/Models/JobPosting.php ==========
+<?php
+
+namespace App\Models;
+
+use App\Enums\EmploymentType;
+use App\Enums\JobStatus;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class JobPosting extends Model
+{
+    use SoftDeletes;
+    protected $attributes = [
+    'status' => 'draft',
+];
+
+    protected $fillable = [
+        'company_id',
+        'title',
+        'slug',
+        'description',
+        'requirements',
+        'salary_min',
+        'salary_max',
+        'salary_currency',
+        'city',
+        'country',
+        'employment_type',
+        'application_deadline',
+        'published_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'status' => JobStatus::class,
+            'employment_type' => EmploymentType::class,
+            'application_deadline' => 'date',
+            'published_at' => 'datetime',
+            'salary_min' => 'decimal:2',
+            'salary_max' => 'decimal:2',
+        ];
+    }
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
+    }
+
+    public function skills(): BelongsToMany
+    {
+        return $this->belongsToMany(Skill::class);
+    }
+
+    public function applications(): HasMany
+    {
+        return $this->hasMany(JobApplication::class);
+    }
+
+    public function attachments(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(Attachment::class, 'attachable');
+    }
+}
+
+========== app/Models/JobApplication.php ==========
+<?php
+
+namespace App\Models;
+
+use App\Enums\ApplicationStatus;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+
+class JobApplication extends Model
+{
+    protected $fillable = [
+        'cover_letter',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'status' => ApplicationStatus::class,
+            'applied_at' => 'datetime',
+        ];
+    }
+
+    public function jobPosting(): BelongsTo
+    {
+        return $this->belongsTo(JobPosting::class);
+    }
+
+    public function candidateProfile(): BelongsTo
+    {
+        return $this->belongsTo(CandidateProfile::class);
+    }
+
+    public function auditLogs(): MorphMany
+    {
+        return $this->morphMany(AuditLog::class, 'auditable');
+    }
+
+    public function scopeForCandidate(
+        Builder $query,
+        int $candidateProfileId
+    ): Builder {
+        return $query->where('candidate_profile_id', $candidateProfileId);
+    }
+
+    public function scopeForCompany(
+        Builder $query,
+        int $companyId
+    ): Builder {
+        return $query->whereHas('jobPosting', function (Builder $query) use ($companyId) {
+            $query->where('company_id', $companyId);
+        });
+    }
+
+    public function scopeWithDetails(Builder $query): Builder
+    {
+        return $query->with([
+            'jobPosting:id,company_id,title,slug,city,country',
+            'candidateProfile:id,user_id,headline,city,country',
+            'candidateProfile.user:id,name,email',
+        ]);
+    }
+}
+
+========== app/Models/CandidateProfile.php ==========
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class CandidateProfile extends Model
+{
+    use SoftDeletes;
+
+    protected $fillable = [
+        'user_id',
+        'headline',
+        'bio',
+        'years_of_experience',
+        'education',
+        'city',
+        'country',
+        'portfolio_url',
+        'linkedin_url',
+    ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function skills(): BelongsToMany
+{
+    return $this->belongsToMany(
+        Skill::class,
+        'candidate_profile_skill'
+    )->withTimestamps();
+}
+
+    public function attachments(): MorphMany
+    {
+        return $this->morphMany(Attachment::class, 'attachable');
+    }
+    public function applications(): HasMany
+{
+    return $this->hasMany(JobApplication::class);
+}
+}
+
+========== app/Models/Attachment.php ==========
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
+class Attachment extends Model
+{
+    protected $fillable = [
+        'uploaded_by',
+        'original_name',
+        'file_name',
+        'disk',
+        'path',
+        'mime_type',
+        'size',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'size' => 'integer',
+        ];
+    }
+
+    public function attachable(): MorphTo
+    {
+        return $this->morphTo();
+    }
+
+    public function uploader(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'uploaded_by');
+    }
+}
+
+========== app/Models/Skill.php ==========
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
+class Skill extends Model
+{
+    protected $fillable = [
+        'name',
+        'slug',
+        'category',
+    ];
+
+    public function candidateProfiles(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            CandidateProfile::class,
+            'candidate_profile_skill'
+        );
+    }
+
+    public function jobPostings(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            JobPosting::class,
+            'job_posting_skill'
+        );
+    }
+}
+
+========== tests/Feature/JobPostingAuthorizationTest.php ==========
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\UserRole;
+use App\Models\Company;
+use App\Models\JobPosting;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class JobPostingAuthorizationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_guest_cannot_create_job(): void
+    {
+        $response = $this->postJson('/api/v1/jobs', []);
+
+        $response->assertUnauthorized();
+    }
+
+    public function test_candidate_cannot_create_job(): void
+    {
+        $user = User::factory()->create([
+            'role' => UserRole::CANDIDATE,
+        ]);
+
+        $response = $this->actingAs($user)
+            ->postJson('/api/v1/jobs', []);
+
+        $response->assertForbidden();
+    }
+
+    public function test_company_can_create_job_for_its_company(): void
+    {
+        $company = Company::create([
+            'name' => 'Test Company',
+            'slug' => 'test-company',
+            'country' => 'Syria',
+        ]);
+
+        $user = User::factory()->create([
+            'role' => UserRole::COMPANY,
+            'company_id' => $company->id,
+        ]);
+
+        $user->refresh();
+
+        $this->assertEquals(UserRole::COMPANY, $user->role);
+        $this->assertEquals($company->id, $user->company_id);
+        $this->assertTrue($user->company()->exists());
+        $this->assertTrue(
+            $user->can('create', JobPosting::class),
+            'Company user is not authorized to create jobs.'
+        );
+
+        $response = $this->actingAs($user)->postJson('/api/v1/jobs', [
+            'title' => 'Backend Laravel Developer',
+            'description' => 'We need a Laravel developer.',
+            'salary_currency' => 'USD',
+            'country' => 'Syria',
+            'employment_type' => 'full_time',
+        ]);
+
+        $response->assertCreated();
+
+        $this->assertDatabaseHas('job_postings', [
+            'title' => 'Backend Laravel Developer',
+            'company_id' => $company->id,
+        ]);
+    }
+}
+
+========== tests/Feature/AttachmentDownloadTest.php ==========
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\ApplicationStatus;
+use App\Enums\UserRole;
+use App\Models\Attachment;
+use App\Models\CandidateProfile;
+use App\Models\Company;
+use App\Models\JobApplication;
+use App\Models\JobPosting;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class AttachmentDownloadTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Storage::fake('private');
+    }
+
+    private function assertAttachmentsTableExists(): void
+    {
+        $this->assertTrue(
+            Schema::connection('sqlite')->hasTable('attachments'),
+            'Attachments table is missing in SQLite testing database.'
+        );
+    }
+
+    private function createCompany(): Company
+    {
+        return Company::create([
+            'name' => fake()->company(),
+            'slug' => fake()->unique()->slug(),
+            'country' => 'Syria',
+        ]);
+    }
+
+    private function createCandidate(): array
+    {
+        $user = User::factory()->create([
+            'role' => UserRole::CANDIDATE,
+        ]);
+
+        $profile = CandidateProfile::create([
+            'user_id' => $user->id,
+            'headline' => 'Backend Developer',
+        ]);
+
+        return [$user, $profile];
+    }
+
+    private function createCv(
+        CandidateProfile $profile,
+        User $uploader
+    ): Attachment {
+        $path = 'cvs/' . fake()->uuid() . '.pdf';
+
+        Storage::disk('private')->put(
+            $path,
+            "%PDF-1.4\nTest PDF content"
+        );
+
+        return $profile->attachments()->create([
+            'uploaded_by' => $uploader->id,
+            'original_name' => 'candidate-cv.pdf',
+            'file_name' => basename($path),
+            'disk' => 'private',
+            'path' => $path,
+            'mime_type' => 'application/pdf',
+            'size' => Storage::disk('private')->size($path),
+        ]);
+    }
+
+    private function createJobApplication(
+        CandidateProfile $profile,
+        Company $company
+    ): JobApplication {
+        $job = JobPosting::create([
+            'company_id' => $company->id,
+            'title' => 'Backend Developer',
+            'slug' => fake()->unique()->slug(),
+            'description' => 'Laravel developer position',
+            'requirements' => 'PHP and Laravel',
+            'city' => 'Damascus',
+            'country' => 'Syria',
+            'employment_type' => 'full_time',
+            'application_deadline' => now()->addMonth(),
+        ]);
+
+        $application = new JobApplication();
+
+        $application->job_posting_id = $job->id;
+        $application->candidate_profile_id = $profile->id;
+        $application->status = ApplicationStatus::SUBMITTED;
+        $application->applied_at = now();
+
+        $application->save();
+
+        return $application;
+    }
+
+    public function test_candidate_can_download_own_cv(): void
+    {
+        $this->assertAttachmentsTableExists();
+
+        [$candidate, $profile] = $this->createCandidate();
+
+        $attachment = $this->createCv($profile, $candidate);
+
+        $this->actingAs($candidate, 'sanctum')
+            ->getJson("/api/v1/attachments/{$attachment->id}/download")
+            ->assertOk()
+            ->assertDownload('candidate-cv.pdf');
+    }
+
+    public function test_candidate_cannot_download_another_candidates_cv(): void
+    {
+        $this->assertAttachmentsTableExists();
+
+        [$owner, $profile] = $this->createCandidate();
+        [$anotherCandidate] = $this->createCandidate();
+
+        $attachment = $this->createCv($profile, $owner);
+
+        $this->actingAs($anotherCandidate, 'sanctum')
+            ->getJson("/api/v1/attachments/{$attachment->id}/download")
+            ->assertForbidden();
+    }
+
+    public function test_company_can_download_cv_of_candidate_who_applied_to_its_job(): void
+    {
+        $this->assertAttachmentsTableExists();
+
+        [$candidate, $profile] = $this->createCandidate();
+
+        $company = $this->createCompany();
+
+        $companyUser = User::factory()->create([
+            'role' => UserRole::COMPANY,
+            'company_id' => $company->id,
+        ]);
+
+        $this->createJobApplication($profile, $company);
+
+        $attachment = $this->createCv($profile, $candidate);
+
+        $this->actingAs($companyUser, 'sanctum')
+            ->getJson("/api/v1/attachments/{$attachment->id}/download")
+            ->assertOk()
+            ->assertDownload('candidate-cv.pdf');
+    }
+
+    public function test_company_cannot_download_cv_of_candidate_who_applied_to_another_company(): void
+    {
+        $this->assertAttachmentsTableExists();
+
+        [$candidate, $profile] = $this->createCandidate();
+
+        $otherCompany = $this->createCompany();
+
+        $companyUser = User::factory()->create([
+            'role' => UserRole::COMPANY,
+            'company_id' => $this->createCompany()->id,
+        ]);
+
+        $this->createJobApplication($profile, $otherCompany);
+
+        $attachment = $this->createCv($profile, $candidate);
+
+        $this->actingAs($companyUser, 'sanctum')
+            ->getJson("/api/v1/attachments/{$attachment->id}/download")
+            ->assertForbidden();
+    }
+
+    public function test_admin_can_download_any_cv(): void
+    {
+        $this->assertAttachmentsTableExists();
+
+        [$candidate, $profile] = $this->createCandidate();
+
+        $admin = User::factory()->create([
+            'role' => UserRole::ADMIN,
+        ]);
+
+        $attachment = $this->createCv($profile, $candidate);
+
+        $this->actingAs($admin, 'sanctum')
+            ->getJson("/api/v1/attachments/{$attachment->id}/download")
+            ->assertOk()
+            ->assertDownload('candidate-cv.pdf');
+    }
+}

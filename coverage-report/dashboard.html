@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for C:\xampp\htdocs\forsa-api\forsa-api\app</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="_css/bootstrap.min.css?v=12.5.8" rel="stylesheet" type="text/css">
+  <link href="_css/billboard.min.css?v=12.5.8" rel="stylesheet" type="text/css">
+  <link href="_css/style.css?v=12.5.8" rel="stylesheet" type="text/css">
+  <link href="_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="index.html">C:\xampp\htdocs\forsa-api\forsa-api\app</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classesCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Console/Commands/ExpireJobPostings.php.html#9">App\Console\Commands\ExpireJobPostings</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Console/Commands/SendWeeklyCompanyDigest.php.html#12">App\Console\Commands\SendWeeklyCompanyDigest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobApplicationController.php.html#17">App\Http\Controllers\Api\V1\JobApplicationController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/JobSearchRequest.php.html#8">App\Http\Requests\JobSearchRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/StoreJobApplicationRequest.php.html#7">App\Http\Requests\StoreJobApplicationRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UpdateApplicationStatusRequest.php.html#9">App\Http\Requests\UpdateApplicationStatusRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UpdateJobPostingRequest.php.html#7">App\Http\Requests\UpdateJobPostingRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UploadCvRequest.php.html#7">App\Http\Requests\UploadCvRequest</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Resources/JobApplicationResource.php.html#8">App\Http\Resources\JobApplicationResource</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Skill.php.html#8">App\Models\Skill</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Notifications/WeeklyCompanyDigestNotification.php.html#9">App\Notifications\WeeklyCompanyDigestNotification</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/JobApplicationPolicy.php.html#10">App\Policies\JobApplicationPolicy</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AttachmentService.php.html#14">App\Services\AttachmentService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BasicFilesScanner.php.html#8">App\Services\BasicFileScanner</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/JobSearchService.php.html#8">App\Services\JobSearchService</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#16">App\Http\Controllers\Api\V1\JobPostingController</a></td><td class="text-right">23%</td></tr>
+       <tr><td><a href="Policies/JobPostingPolicy.php.html#9">App\Policies\JobPostingPolicy</a></td><td class="text-right">38%</td></tr>
+       <tr><td><a href="Models/CandidateProfile.php.html#12">App\Models\CandidateProfile</a></td><td class="text-right">42%</td></tr>
+       <tr><td><a href="Models/JobApplication.php.html#11">App\Models\JobApplication</a></td><td class="text-right">43%</td></tr>
+       <tr><td><a href="Models/AuditLog.php.html#9">App\Models\AuditLog</a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="Listeners/SendJobApplicationNotification.php.html#11">App\Listeners\SendJobApplicationNotification</a></td><td class="text-right">77%</td></tr>
+       <tr><td><a href="Models/Attachment.php.html#9">App\Models\Attachment</a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="Observers/JobPostingObserver.php.html#8">App\Observers\JobPostingObserver</a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="Policies/AttachmentPolicy.php.html#10">App\Policies\AttachmentPolicy</a></td><td class="text-right">81%</td></tr>
+       <tr><td><a href="Models/JobPosting.php.html#13">App\Models\JobPosting</a></td><td class="text-right">83%</td></tr>
+       <tr><td><a href="Models/User.php.html#13">App\Models\User</a></td><td class="text-right">85%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/Api/V1/JobApplicationController.php.html#17">App\Http\Controllers\Api\V1\JobApplicationController</a></td><td class="text-right">0.0%</td><td class="text-right">15</td><td class="text-right">240</td></tr>
+       <tr><td><a href="Policies/JobApplicationPolicy.php.html#10">App\Policies\JobApplicationPolicy</a></td><td class="text-right">0.0%</td><td class="text-right">13</td><td class="text-right">182</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#16">App\Http\Controllers\Api\V1\JobPostingController</a></td><td class="text-right">23.6%</td><td class="text-right">11</td><td class="text-right">64</td></tr>
+       <tr><td><a href="Services/AttachmentService.php.html#14">App\Services\AttachmentService</a></td><td class="text-right">0.0%</td><td class="text-right">7</td><td class="text-right">56</td></tr>
+       <tr><td><a href="Policies/JobPostingPolicy.php.html#9">App\Policies\JobPostingPolicy</a></td><td class="text-right">38.5%</td><td class="text-right">9</td><td class="text-right">27</td></tr>
+       <tr><td><a href="Console/Commands/SendWeeklyCompanyDigest.php.html#12">App\Console\Commands\SendWeeklyCompanyDigest</a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/BasicFilesScanner.php.html#8">App\Services\BasicFileScanner</a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="Console/Commands/ExpireJobPostings.php.html#9">App\Console\Commands\ExpireJobPostings</a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="Policies/AttachmentPolicy.php.html#10">App\Policies\AttachmentPolicy</a></td><td class="text-right">81.2%</td><td class="text-right">6</td><td class="text-right">6</td></tr>
+       <tr><td><a href="Listeners/SendJobApplicationNotification.php.html#11">App\Listeners\SendJobApplicationNotification</a></td><td class="text-right">77.3%</td><td class="text-right">5</td><td class="text-right">5</td></tr>
+       <tr><td><a href="Observers/JobPostingObserver.php.html#8">App\Observers\JobPostingObserver</a></td><td class="text-right">80.0%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2 style="margin-top: 3rem;">Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodsCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Console/Commands/ExpireJobPostings.php.html#15"><abbr title="App\Console\Commands\ExpireJobPostings::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Console/Commands/SendWeeklyCompanyDigest.php.html#18"><abbr title="App\Console\Commands\SendWeeklyCompanyDigest::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/AuthController.php.html#60"><abbr title="App\Http\Controllers\Api\V1\AuthController::logout">logout</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobApplicationController.php.html#19"><abbr title="App\Http\Controllers\Api\V1\JobApplicationController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobApplicationController.php.html#50"><abbr title="App\Http\Controllers\Api\V1\JobApplicationController::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobApplicationController.php.html#110"><abbr title="App\Http\Controllers\Api\V1\JobApplicationController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobApplicationController.php.html#125"><abbr title="App\Http\Controllers\Api\V1\JobApplicationController::updateStatus">updateStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobApplicationController.php.html#153"><abbr title="App\Http\Controllers\Api\V1\JobApplicationController::withdraw">withdraw</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#18"><abbr title="App\Http\Controllers\Api\V1\JobPostingController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#30"><abbr title="App\Http\Controllers\Api\V1\JobPostingController::show">show</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#41"><abbr title="App\Http\Controllers\Api\V1\JobPostingController::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#86"><abbr title="App\Http\Controllers\Api\V1\JobPostingController::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#108"><abbr title="App\Http\Controllers\Api\V1\JobPostingController::destroy">destroy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/JobSearchRequest.php.html#10"><abbr title="App\Http\Requests\JobSearchRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/JobSearchRequest.php.html#15"><abbr title="App\Http\Requests\JobSearchRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/StoreJobApplicationRequest.php.html#9"><abbr title="App\Http\Requests\StoreJobApplicationRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/StoreJobApplicationRequest.php.html#14"><abbr title="App\Http\Requests\StoreJobApplicationRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UpdateApplicationStatusRequest.php.html#11"><abbr title="App\Http\Requests\UpdateApplicationStatusRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UpdateApplicationStatusRequest.php.html#16"><abbr title="App\Http\Requests\UpdateApplicationStatusRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UpdateJobPostingRequest.php.html#9"><abbr title="App\Http\Requests\UpdateJobPostingRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UpdateJobPostingRequest.php.html#14"><abbr title="App\Http\Requests\UpdateJobPostingRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UploadCvRequest.php.html#9"><abbr title="App\Http\Requests\UploadCvRequest::authorize">authorize</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UploadCvRequest.php.html#14"><abbr title="App\Http\Requests\UploadCvRequest::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Requests/UploadCvRequest.php.html#27"><abbr title="App\Http\Requests\UploadCvRequest::messages">messages</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Resources/JobApplicationResource.php.html#10"><abbr title="App\Http\Resources\JobApplicationResource::toArray">toArray</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Attachment.php.html#33"><abbr title="App\Models\Attachment::uploader">uploader</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/AuditLog.php.html#27"><abbr title="App\Models\AuditLog::auditable">auditable</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/AuditLog.php.html#32"><abbr title="App\Models\AuditLog::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/CandidateProfile.php.html#33"><abbr title="App\Models\CandidateProfile::skills">skills</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/JobApplication.php.html#40"><abbr title="App\Models\JobApplication::scopeForCandidate">scopeForCandidate</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/JobApplication.php.html#47"><abbr title="App\Models\JobApplication::scopeForCompany">scopeForCompany</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/JobApplication.php.html#56"><abbr title="App\Models\JobApplication::scopeWithDetails">scopeWithDetails</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/JobPosting.php.html#58"><abbr title="App\Models\JobPosting::applications">applications</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/JobPosting.php.html#63"><abbr title="App\Models\JobPosting::attachments">attachments</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Skill.php.html#16"><abbr title="App\Models\Skill::candidateProfiles">candidateProfiles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Skill.php.html#24"><abbr title="App\Models\Skill::jobPostings">jobPostings</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/User.php.html#46"><abbr title="App\Models\User::candidateProfile">candidateProfile</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Notifications/WeeklyCompanyDigestNotification.php.html#13"><abbr title="App\Notifications\WeeklyCompanyDigestNotification::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Notifications/WeeklyCompanyDigestNotification.php.html#19"><abbr title="App\Notifications\WeeklyCompanyDigestNotification::via">via</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Notifications/WeeklyCompanyDigestNotification.php.html#24"><abbr title="App\Notifications\WeeklyCompanyDigestNotification::toMail">toMail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/JobApplicationPolicy.php.html#12"><abbr title="App\Policies\JobApplicationPolicy::view">view</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/JobApplicationPolicy.php.html#32"><abbr title="App\Policies\JobApplicationPolicy::updateStatus">updateStatus</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/JobApplicationPolicy.php.html#42"><abbr title="App\Policies\JobApplicationPolicy::withdraw">withdraw</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/JobApplicationPolicy.php.html#47"><abbr title="App\Policies\JobApplicationPolicy::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/JobPostingPolicy.php.html#11"><abbr title="App\Policies\JobPostingPolicy::viewAny">viewAny</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/JobPostingPolicy.php.html#16"><abbr title="App\Policies\JobPostingPolicy::view">view</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/JobPostingPolicy.php.html#30"><abbr title="App\Policies\JobPostingPolicy::update">update</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Policies/JobPostingPolicy.php.html#39"><abbr title="App\Policies\JobPostingPolicy::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AttachmentService.php.html#16"><abbr title="App\Services\AttachmentService::__construct">__construct</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/AttachmentService.php.html#21"><abbr title="App\Services\AttachmentService::uploadCv">uploadCv</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/BasicFilesScanner.php.html#10"><abbr title="App\Services\BasicFileScanner::scan">scan</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Services/JobSearchService.php.html#10"><abbr title="App\Services\JobSearchService::search">search</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#54"><abbr title="App\Http\Controllers\Api\V1\JobPostingController::store">store</abbr></a></td><td class="text-right">72%</td></tr>
+       <tr><td><a href="Listeners/SendJobApplicationNotification.php.html#24"><abbr title="App\Listeners\SendJobApplicationNotification::handle">handle</abbr></a></td><td class="text-right">76%</td></tr>
+       <tr><td><a href="Observers/JobPostingObserver.php.html#10"><abbr title="App\Observers\JobPostingObserver::creating">creating</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="Policies/AttachmentPolicy.php.html#12"><abbr title="App\Policies\AttachmentPolicy::view">view</abbr></a></td><td class="text-right">81%</td></tr>
+       <tr><td><a href="Http/Requests/StoreJobPostingRequest.php.html#15"><abbr title="App\Http\Requests\StoreJobPostingRequest::rules">rules</abbr></a></td><td class="text-right">86%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/Api/V1/JobApplicationController.php.html#19"><abbr title="App\Http\Controllers\Api\V1\JobApplicationController::index">index</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">6</td><td class="text-right">42</td></tr>
+       <tr><td><a href="Services/AttachmentService.php.html#21"><abbr title="App\Services\AttachmentService::uploadCv">uploadCv</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">6</td><td class="text-right">42</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobApplicationController.php.html#50"><abbr title="App\Http\Controllers\Api\V1\JobApplicationController::store">store</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">5</td><td class="text-right">30</td></tr>
+       <tr><td><a href="Console/Commands/SendWeeklyCompanyDigest.php.html#18"><abbr title="App\Console\Commands\SendWeeklyCompanyDigest::handle">handle</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="Policies/JobApplicationPolicy.php.html#12"><abbr title="App\Policies\JobApplicationPolicy::view">view</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="Policies/JobApplicationPolicy.php.html#32"><abbr title="App\Policies\JobApplicationPolicy::updateStatus">updateStatus</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/BasicFilesScanner.php.html#10"><abbr title="App\Services\BasicFileScanner::scan">scan</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">4</td><td class="text-right">20</td></tr>
+       <tr><td><a href="Policies/JobApplicationPolicy.php.html#47"><abbr title="App\Policies\JobApplicationPolicy::create">create</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="Policies/JobPostingPolicy.php.html#30"><abbr title="App\Policies\JobPostingPolicy::update">update</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">3</td><td class="text-right">12</td></tr>
+       <tr><td><a href="Console/Commands/ExpireJobPostings.php.html#15"><abbr title="App\Console\Commands\ExpireJobPostings::handle">handle</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobApplicationController.php.html#153"><abbr title="App\Http\Controllers\Api\V1\JobApplicationController::withdraw">withdraw</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#30"><abbr title="App\Http\Controllers\Api\V1\JobPostingController::show">show</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#86"><abbr title="App\Http\Controllers\Api\V1\JobPostingController::update">update</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="Policies/AttachmentPolicy.php.html#12"><abbr title="App\Policies\AttachmentPolicy::view">view</abbr></a></td><td class="text-right">81.2%</td><td class="text-right">6</td><td class="text-right">6</td></tr>
+       <tr><td><a href="Policies/JobApplicationPolicy.php.html#42"><abbr title="App\Policies\JobApplicationPolicy::withdraw">withdraw</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/Api/V1/JobPostingController.php.html#54"><abbr title="App\Http\Controllers\Api\V1\JobPostingController::store">store</abbr></a></td><td class="text-right">72.2%</td><td class="text-right">4</td><td class="text-right">4</td></tr>
+       <tr><td><a href="Listeners/SendJobApplicationNotification.php.html#24"><abbr title="App\Listeners\SendJobApplicationNotification::handle">handle</abbr></a></td><td class="text-right">76.2%</td><td class="text-right">4</td><td class="text-right">4</td></tr>
+       <tr><td><a href="Observers/JobPostingObserver.php.html#10"><abbr title="App\Observers\JobPostingObserver::creating">creating</abbr></a></td><td class="text-right">80.0%</td><td class="text-right">3</td><td class="text-right">3</td></tr>
+       <tr><td><a href="Http/Requests/StoreJobPostingRequest.php.html#15"><abbr title="App\Http\Requests\StoreJobPostingRequest::rules">rules</abbr></a></td><td class="text-right">86.5%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 12.5.8</a> using <a href="https://www.php.net/" target="_top">PHP 8.3.30</a> and <a href="https://phpunit.de/">PHPUnit 12.5.47</a> at Wed Dec 9 12:01:08 UTC 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="_js/billboard.pkgd.min.js?v=12.5.8" type="text/javascript"></script>
+  <script type="application/json" id="complexity_class">[[0,2,"Console\/Commands\/ExpireJobPostings.php.html#9","App\\Console\\Commands\\ExpireJobPostings","6"],[0,4,"Console\/Commands\/SendWeeklyCompanyDigest.php.html#12","App\\Console\\Commands\\SendWeeklyCompanyDigest","20"],[0,15,"Http\/Controllers\/Api\/V1\/JobApplicationController.php.html#17","App\\Http\\Controllers\\Api\\V1\\JobApplicationController","240"],[0,2,"Http\/Requests\/JobSearchRequest.php.html#8","App\\Http\\Requests\\JobSearchRequest","6"],[0,2,"Http\/Requests\/StoreJobApplicationRequest.php.html#7","App\\Http\\Requests\\StoreJobApplicationRequest","6"],[0,2,"Http\/Requests\/UpdateApplicationStatusRequest.php.html#9","App\\Http\\Requests\\UpdateApplicationStatusRequest","6"],[0,2,"Http\/Requests\/UpdateJobPostingRequest.php.html#7","App\\Http\\Requests\\UpdateJobPostingRequest","6"],[0,3,"Http\/Requests\/UploadCvRequest.php.html#7","App\\Http\\Requests\\UploadCvRequest","12"],[0,1,"Http\/Resources\/JobApplicationResource.php.html#8","App\\Http\\Resources\\JobApplicationResource","2"],[0,2,"Models\/Skill.php.html#8","App\\Models\\Skill","6"],[0,3,"Notifications\/WeeklyCompanyDigestNotification.php.html#9","App\\Notifications\\WeeklyCompanyDigestNotification","12"],[0,13,"Policies\/JobApplicationPolicy.php.html#10","App\\Policies\\JobApplicationPolicy","182"],[0,7,"Services\/AttachmentService.php.html#14","App\\Services\\AttachmentService","56"],[0,4,"Services\/BasicFilesScanner.php.html#8","App\\Services\\BasicFileScanner","20"],[0,1,"Services\/JobSearchService.php.html#8","App\\Services\\JobSearchService","2"],[23.636363636363637,11,"Http\/Controllers\/Api\/V1\/JobPostingController.php.html#16","App\\Http\\Controllers\\Api\\V1\\JobPostingController","64.88"],[38.46153846153847,9,"Policies\/JobPostingPolicy.php.html#9","App\\Policies\\JobPostingPolicy","27.88"],[42.857142857142854,4,"Models\/CandidateProfile.php.html#12","App\\Models\\CandidateProfile","6.99"],[43.75,7,"Models\/JobApplication.php.html#11","App\\Models\\JobApplication","15.72"],[66.66666666666666,3,"Models\/AuditLog.php.html#9","App\\Models\\AuditLog","3.33"],[77.27272727272727,5,"Listeners\/SendJobApplicationNotification.php.html#11","App\\Listeners\\SendJobApplicationNotification","5.29"],[80,3,"Models\/Attachment.php.html#9","App\\Models\\Attachment","3.07"],[80,3,"Observers\/JobPostingObserver.php.html#8","App\\Observers\\JobPostingObserver","3.07"],[81.25,6,"Policies\/AttachmentPolicy.php.html#10","App\\Policies\\AttachmentPolicy","6.24"],[83.33333333333334,5,"Models\/JobPosting.php.html#13","App\\Models\\JobPosting","5.12"],[85.71428571428571,3,"Models\/User.php.html#13","App\\Models\\User","3.03"],[90,4,"Http\/Requests\/StoreJobPostingRequest.php.html#8","App\\Http\\Requests\\StoreJobPostingRequest","4.02"],[91.66666666666666,2,"Http\/Controllers\/Api\/V1\/AttachmentController.php.html#10","App\\Http\\Controllers\\Api\\V1\\AttachmentController","2.00"],[92.5,3,"Services\/ApplicationStatusService.php.html#11","App\\Services\\ApplicationStatusService","3.00"],[94.11764705882352,4,"Http\/Controllers\/Api\/V1\/AuthController.php.html#11","App\\Http\\Controllers\\Api\\V1\\AuthController","4.00"],[100,0,"Enums\/ApplicationStatus.php.html#5","App\\Enums\\ApplicationStatus","0"],[100,0,"Enums\/EmploymentType.php.html#5","App\\Enums\\EmploymentType","0"],[100,0,"Enums\/JobStatus.php.html#5","App\\Enums\\JobStatus","0"],[100,0,"Enums\/UserRole.php.html#5","App\\Enums\\UserRole","0"],[100,1,"Events\/JobApplicationSubmitted.php.html#7","App\\Events\\JobApplicationSubmitted","1"],[100,2,"Http\/Controllers\/Api\/V1\/ApiController.php.html#8","App\\Http\\Controllers\\Api\\V1\\ApiController","2"],[100,2,"Http\/Controllers\/Api\/V1\/CompanyVerificationController.php.html#10","App\\Http\\Controllers\\Api\\V1\\CompanyVerificationController","2"],[100,0,"Http\/Controllers\/Controller.php.html#8","App\\Http\\Controllers\\Controller","0"],[100,2,"Http\/Requests\/LoginRequest.php.html#7","App\\Http\\Requests\\LoginRequest","2"],[100,2,"Http\/Requests\/RegisterRequest.php.html#7","App\\Http\\Requests\\RegisterRequest","2"],[100,1,"Http\/Resources\/JobPostingResource.php.html#9","App\\Http\\Resources\\JobPostingResource","1"],[100,4,"Models\/Company.php.html#11","App\\Models\\Company","4"],[100,3,"Notifications\/NewJobApplicationNotification.php.html#9","App\\Notifications\\NewJobApplicationNotification","3"],[100,1,"Policies\/CompanyPolicy.php.html#9","App\\Policies\\CompanyPolicy","1"],[100,2,"Providers\/AppServiceProvider.php.html#14","App\\Providers\\AppServiceProvider","2"]]</script>
+  <script type="application/json" id="complexity_method">[[0,2,"Console\/Commands\/ExpireJobPostings.php.html#15","App\\Console\\Commands\\ExpireJobPostings::handle","6"],[0,4,"Console\/Commands\/SendWeeklyCompanyDigest.php.html#18","App\\Console\\Commands\\SendWeeklyCompanyDigest::handle","20"],[0,1,"Http\/Controllers\/Api\/V1\/AuthController.php.html#60","App\\Http\\Controllers\\Api\\V1\\AuthController::logout","2"],[0,6,"Http\/Controllers\/Api\/V1\/JobApplicationController.php.html#19","App\\Http\\Controllers\\Api\\V1\\JobApplicationController::index","42"],[0,5,"Http\/Controllers\/Api\/V1\/JobApplicationController.php.html#50","App\\Http\\Controllers\\Api\\V1\\JobApplicationController::store","30"],[0,1,"Http\/Controllers\/Api\/V1\/JobApplicationController.php.html#110","App\\Http\\Controllers\\Api\\V1\\JobApplicationController::show","2"],[0,1,"Http\/Controllers\/Api\/V1\/JobApplicationController.php.html#125","App\\Http\\Controllers\\Api\\V1\\JobApplicationController::updateStatus","2"],[0,2,"Http\/Controllers\/Api\/V1\/JobApplicationController.php.html#153","App\\Http\\Controllers\\Api\\V1\\JobApplicationController::withdraw","6"],[0,1,"Http\/Controllers\/Api\/V1\/JobPostingController.php.html#18","App\\Http\\Controllers\\Api\\V1\\JobPostingController::index","2"],[0,2,"Http\/Controllers\/Api\/V1\/JobPostingController.php.html#30","App\\Http\\Controllers\\Api\\V1\\JobPostingController::show","6"],[0,1,"Http\/Controllers\/Api\/V1\/JobPostingController.php.html#41","App\\Http\\Controllers\\Api\\V1\\JobPostingController::search","2"],[0,2,"Http\/Controllers\/Api\/V1\/JobPostingController.php.html#86","App\\Http\\Controllers\\Api\\V1\\JobPostingController::update","6"],[0,1,"Http\/Controllers\/Api\/V1\/JobPostingController.php.html#108","App\\Http\\Controllers\\Api\\V1\\JobPostingController::destroy","2"],[0,1,"Http\/Requests\/JobSearchRequest.php.html#10","App\\Http\\Requests\\JobSearchRequest::authorize","2"],[0,1,"Http\/Requests\/JobSearchRequest.php.html#15","App\\Http\\Requests\\JobSearchRequest::rules","2"],[0,1,"Http\/Requests\/StoreJobApplicationRequest.php.html#9","App\\Http\\Requests\\StoreJobApplicationRequest::authorize","2"],[0,1,"Http\/Requests\/StoreJobApplicationRequest.php.html#14","App\\Http\\Requests\\StoreJobApplicationRequest::rules","2"],[0,1,"Http\/Requests\/UpdateApplicationStatusRequest.php.html#11","App\\Http\\Requests\\UpdateApplicationStatusRequest::authorize","2"],[0,1,"Http\/Requests\/UpdateApplicationStatusRequest.php.html#16","App\\Http\\Requests\\UpdateApplicationStatusRequest::rules","2"],[0,1,"Http\/Requests\/UpdateJobPostingRequest.php.html#9","App\\Http\\Requests\\UpdateJobPostingRequest::authorize","2"],[0,1,"Http\/Requests\/UpdateJobPostingRequest.php.html#14","App\\Http\\Requests\\UpdateJobPostingRequest::rules","2"],[0,1,"Http\/Requests\/UploadCvRequest.php.html#9","App\\Http\\Requests\\UploadCvRequest::authorize","2"],[0,1,"Http\/Requests\/UploadCvRequest.php.html#14","App\\Http\\Requests\\UploadCvRequest::rules","2"],[0,1,"Http\/Requests\/UploadCvRequest.php.html#27","App\\Http\\Requests\\UploadCvRequest::messages","2"],[0,1,"Http\/Resources\/JobApplicationResource.php.html#10","App\\Http\\Resources\\JobApplicationResource::toArray","2"],[0,1,"Models\/Attachment.php.html#33","App\\Models\\Attachment::uploader","2"],[0,1,"Models\/AuditLog.php.html#27","App\\Models\\AuditLog::auditable","2"],[0,1,"Models\/AuditLog.php.html#32","App\\Models\\AuditLog::user","2"],[0,1,"Models\/CandidateProfile.php.html#33","App\\Models\\CandidateProfile::skills","2"],[0,1,"Models\/JobApplication.php.html#40","App\\Models\\JobApplication::scopeForCandidate","2"],[0,1,"Models\/JobApplication.php.html#47","App\\Models\\JobApplication::scopeForCompany","2"],[0,1,"Models\/JobApplication.php.html#56","App\\Models\\JobApplication::scopeWithDetails","2"],[0,1,"Models\/JobPosting.php.html#58","App\\Models\\JobPosting::applications","2"],[0,1,"Models\/JobPosting.php.html#63","App\\Models\\JobPosting::attachments","2"],[0,1,"Models\/Skill.php.html#16","App\\Models\\Skill::candidateProfiles","2"],[0,1,"Models\/Skill.php.html#24","App\\Models\\Skill::jobPostings","2"],[0,1,"Models\/User.php.html#46","App\\Models\\User::candidateProfile","2"],[0,1,"Notifications\/WeeklyCompanyDigestNotification.php.html#13","App\\Notifications\\WeeklyCompanyDigestNotification::__construct","2"],[0,1,"Notifications\/WeeklyCompanyDigestNotification.php.html#19","App\\Notifications\\WeeklyCompanyDigestNotification::via","2"],[0,1,"Notifications\/WeeklyCompanyDigestNotification.php.html#24","App\\Notifications\\WeeklyCompanyDigestNotification::toMail","2"],[0,4,"Policies\/JobApplicationPolicy.php.html#12","App\\Policies\\JobApplicationPolicy::view","20"],[0,4,"Policies\/JobApplicationPolicy.php.html#32","App\\Policies\\JobApplicationPolicy::updateStatus","20"],[0,2,"Policies\/JobApplicationPolicy.php.html#42","App\\Policies\\JobApplicationPolicy::withdraw","6"],[0,3,"Policies\/JobApplicationPolicy.php.html#47","App\\Policies\\JobApplicationPolicy::create","12"],[0,1,"Policies\/JobPostingPolicy.php.html#11","App\\Policies\\JobPostingPolicy::viewAny","2"],[0,1,"Policies\/JobPostingPolicy.php.html#16","App\\Policies\\JobPostingPolicy::view","2"],[0,3,"Policies\/JobPostingPolicy.php.html#30","App\\Policies\\JobPostingPolicy::update","12"],[0,1,"Policies\/JobPostingPolicy.php.html#39","App\\Policies\\JobPostingPolicy::delete","2"],[0,1,"Services\/AttachmentService.php.html#16","App\\Services\\AttachmentService::__construct","2"],[0,6,"Services\/AttachmentService.php.html#21","App\\Services\\AttachmentService::uploadCv","42"],[0,4,"Services\/BasicFilesScanner.php.html#10","App\\Services\\BasicFileScanner::scan","20"],[0,1,"Services\/JobSearchService.php.html#10","App\\Services\\JobSearchService::search","2"],[72.22222222222221,4,"Http\/Controllers\/Api\/V1\/JobPostingController.php.html#54","App\\Http\\Controllers\\Api\\V1\\JobPostingController::store","4.34"],[76.19047619047619,4,"Listeners\/SendJobApplicationNotification.php.html#24","App\\Listeners\\SendJobApplicationNotification::handle","4.22"],[80,3,"Observers\/JobPostingObserver.php.html#10","App\\Observers\\JobPostingObserver::creating","3.07"],[81.25,6,"Policies\/AttachmentPolicy.php.html#12","App\\Policies\\AttachmentPolicy::view","6.24"],[86.48648648648648,2,"Http\/Requests\/StoreJobPostingRequest.php.html#15","App\\Http\\Requests\\StoreJobPostingRequest::rules","2.01"],[91.66666666666666,2,"Http\/Controllers\/Api\/V1\/AttachmentController.php.html#12","App\\Http\\Controllers\\Api\\V1\\AttachmentController::download","2.00"],[92.5,3,"Services\/ApplicationStatusService.php.html#27","App\\Services\\ApplicationStatusService::update","3.00"],[100,1,"Events\/JobApplicationSubmitted.php.html#11","App\\Events\\JobApplicationSubmitted::__construct","1"],[100,1,"Http\/Controllers\/Api\/V1\/ApiController.php.html#10","App\\Http\\Controllers\\Api\\V1\\ApiController::success","1"],[100,1,"Http\/Controllers\/Api\/V1\/ApiController.php.html#22","App\\Http\\Controllers\\Api\\V1\\ApiController::error","1"],[100,1,"Http\/Controllers\/Api\/V1\/AuthController.php.html#13","App\\Http\\Controllers\\Api\\V1\\AuthController::register","1"],[100,2,"Http\/Controllers\/Api\/V1\/AuthController.php.html#34","App\\Http\\Controllers\\Api\\V1\\AuthController::login","2"],[100,2,"Http\/Controllers\/Api\/V1\/CompanyVerificationController.php.html#12","App\\Http\\Controllers\\Api\\V1\\CompanyVerificationController::update","2"],[100,1,"Http\/Requests\/LoginRequest.php.html#9","App\\Http\\Requests\\LoginRequest::authorize","1"],[100,1,"Http\/Requests\/LoginRequest.php.html#14","App\\Http\\Requests\\LoginRequest::rules","1"],[100,1,"Http\/Requests\/RegisterRequest.php.html#9","App\\Http\\Requests\\RegisterRequest::authorize","1"],[100,1,"Http\/Requests\/RegisterRequest.php.html#14","App\\Http\\Requests\\RegisterRequest::rules","1"],[100,1,"Http\/Requests\/StoreJobPostingRequest.php.html#10","App\\Http\\Requests\\StoreJobPostingRequest::authorize","1"],[100,1,"Http\/Requests\/StoreJobPostingRequest.php.html#65","App\\Http\\Requests\\StoreJobPostingRequest::messages","1"],[100,1,"Http\/Resources\/JobPostingResource.php.html#11","App\\Http\\Resources\\JobPostingResource::toArray","1"],[100,1,"Listeners\/SendJobApplicationNotification.php.html#19","App\\Listeners\\SendJobApplicationNotification::backoff","1"],[100,1,"Models\/Attachment.php.html#21","App\\Models\\Attachment::casts","1"],[100,1,"Models\/Attachment.php.html#28","App\\Models\\Attachment::attachable","1"],[100,1,"Models\/AuditLog.php.html#19","App\\Models\\AuditLog::casts","1"],[100,1,"Models\/CandidateProfile.php.html#28","App\\Models\\CandidateProfile::user","1"],[100,1,"Models\/CandidateProfile.php.html#41","App\\Models\\CandidateProfile::attachments","1"],[100,1,"Models\/CandidateProfile.php.html#45","App\\Models\\CandidateProfile::applications","1"],[100,1,"Models\/Company.php.html#28","App\\Models\\Company::casts","1"],[100,1,"Models\/Company.php.html#34","App\\Models\\Company::jobPostings","1"],[100,1,"Models\/Company.php.html#38","App\\Models\\Company::users","1"],[100,1,"Models\/Company.php.html#42","App\\Models\\Company::auditLogs","1"],[100,1,"Models\/JobApplication.php.html#17","App\\Models\\JobApplication::casts","1"],[100,1,"Models\/JobApplication.php.html#25","App\\Models\\JobApplication::jobPosting","1"],[100,1,"Models\/JobApplication.php.html#30","App\\Models\\JobApplication::candidateProfile","1"],[100,1,"Models\/JobApplication.php.html#35","App\\Models\\JobApplication::auditLogs","1"],[100,1,"Models\/JobPosting.php.html#36","App\\Models\\JobPosting::casts","1"],[100,1,"Models\/JobPosting.php.html#48","App\\Models\\JobPosting::company","1"],[100,1,"Models\/JobPosting.php.html#53","App\\Models\\JobPosting::skills","1"],[100,1,"Models\/User.php.html#32","App\\Models\\User::casts","1"],[100,1,"Models\/User.php.html#41","App\\Models\\User::company","1"],[100,1,"Notifications\/NewJobApplicationNotification.php.html#13","App\\Notifications\\NewJobApplicationNotification::__construct","1"],[100,1,"Notifications\/NewJobApplicationNotification.php.html#19","App\\Notifications\\NewJobApplicationNotification::via","1"],[100,1,"Notifications\/NewJobApplicationNotification.php.html#24","App\\Notifications\\NewJobApplicationNotification::toMail","1"],[100,1,"Policies\/CompanyPolicy.php.html#11","App\\Policies\\CompanyPolicy::verify","1"],[100,3,"Policies\/JobPostingPolicy.php.html#21","App\\Policies\\JobPostingPolicy::create","3"],[100,1,"Providers\/AppServiceProvider.php.html#20","App\\Providers\\AppServiceProvider::register","1"],[100,1,"Providers\/AppServiceProvider.php.html#31","App\\Providers\\AppServiceProvider::boot","1"]]</script>
+  <script type="text/javascript" defer>
+  const barLabels = [
+    '0%',
+    '0-10%',
+    '10-20%',
+    '20-30%',
+    '30-40%',
+    '40-50%',
+    '50-60%',
+    '60-70%',
+    '70-80%',
+    '80-90%',
+    '90-100%',
+    '100%'
+  ];
+  const barConfig = (name, fullName, values) => ({
+    axis: {
+      x: {
+        type: "category",
+        categories: barLabels,
+      },
+      y: {
+        label: {
+          text: `#${name}`,
+          position: 'outer-top',
+        },
+      },
+    },
+    bindto: `#${name}CoverageDistribution`,
+    data: {
+      columns: [
+        [fullName].concat(values),
+      ],
+      colors: {
+        [fullName]: "rgba(69, 114, 167, 0.75)",
+      },
+      type: "bar",
+    },
+    bar: {
+      width: {
+        ratio: 0.9,
+      },
+    },
+    grid: {
+      focus: {
+        show: false,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">Coverage ${barLabels[data[0].x]}</th></tr>
+            <tr><td class="value">${data[0].value} ${name}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  bb.generate(
+    barConfig('classes', "Class Coverage", [15,0,0,1,1,2,0,1,1,5,4,15])
+  );
+  bb.generate(
+    barConfig('methods', "Method Coverage", [52,0,0,0,0,0,0,0,2,3,2,40])
+  );
+
+  const scatterConfig = (name, complexityData) => ({
+    axis: {
+      x: {
+        label: {
+          text: 'Code Coverage (in percent)',
+          position: 'outer-right',
+        },
+        tick: {
+          values: [0, 20, 40, 60, 80, 100],
+        },
+      },
+      y: {
+        label: {
+          text: 'Cyclomatic Complexity',
+          position: 'outer-top',
+        },
+        min: 0,
+        padding: {
+          bottom: 0,
+          top: 5,
+        },
+      },
+    },
+    bindto: `#${name}Complexity`,
+    data: {
+      columns: [
+        ["complexity_x"].concat(complexityData.map(d => d[0])),
+        ["complexity"].concat(complexityData.map(d => d[1])),
+      ],
+      onclick: function(data, element) {
+        window.location = complexityData[data.index][2];
+      },
+      type: "scatter",
+      xs: {
+        "complexity": "complexity_x",
+      },
+    },
+    grid: {
+      focus: {
+        show: true,
+        y: true,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        const coverage = Math.round(data[0].x);
+        const complexity = data[0].value;
+        const targetName = complexityData[data[0].index][3];
+        const crap = complexityData[data[0].index][4];
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">${targetName}</th></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Coverage</td><td class="name">${coverage}%</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Complexity</td><td class="value">${complexity}</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Crap</td><td class="value">${crap}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  const classComplexityData = JSON.parse(document.getElementById('complexity_class').textContent);
+  bb.generate(
+    scatterConfig("class", classComplexityData)
+  );
+  const methodComplexityData = JSON.parse(document.getElementById('complexity_method').textContent);
+  bb.generate(
+    scatterConfig("method", methodComplexityData),
+  );
+  </script>
+ </body>
+</html>
