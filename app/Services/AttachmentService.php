@@ -6,6 +6,7 @@ use App\Contracts\FileScannerInterface;
 use App\Models\Attachment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -23,10 +24,29 @@ class AttachmentService
         Model $attachable,
         ?int $userId
     ): Attachment {
-        if (
-            ! $file->isValid()
-            || ! $this->fileScanner->scan($file)
-        ) {
+        // Validate the uploaded file.
+        if (! $file->isValid()) {
+            throw ValidationException::withMessages([
+                'cv' => 'The uploaded file is invalid.',
+            ]);
+        }
+
+        // Scan the file using ClamAV.
+        try {
+            $isClean = $this->fileScanner->scan($file);
+        } catch (\Throwable $exception) {
+            Log::error('CV security scan failed.', [
+                'exception' => $exception::class,
+                'message' => $exception->getMessage(),
+            ]);
+
+            throw ValidationException::withMessages([
+                'cv' => 'The uploaded file could not be security scanned. Please try again later.',
+            ]);
+        }
+
+        // Reject infected files.
+        if (! $isClean) {
             throw ValidationException::withMessages([
                 'cv' => 'The uploaded file failed the security scan.',
             ]);
@@ -48,6 +68,7 @@ class AttachmentService
             );
         }
 
+        // Sanitize the original file name.
         $originalName = basename(
             str_replace(
                 '\\',
@@ -79,6 +100,7 @@ class AttachmentService
                 'size' => $file->getSize(),
             ]);
         } catch (\Throwable $exception) {
+            // Remove the stored file if database insertion fails.
             Storage::disk($disk)->delete($path);
 
             throw $exception;
