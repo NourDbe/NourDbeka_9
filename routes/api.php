@@ -10,7 +10,12 @@ use App\Http\Controllers\Api\V1\CompanyVerificationController;
 
 Route::prefix('v1')->group(function () {
 
-    // Health Check
+    /*
+    |--------------------------------------------------------------------------
+    | Health Check
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/health', function () {
         return response()->json([
             'success' => true,
@@ -18,30 +23,46 @@ Route::prefix('v1')->group(function () {
         ]);
     });
 
-    // Authentication
+    /*
+    |--------------------------------------------------------------------------
+    | Authentication
+    |--------------------------------------------------------------------------
+    */
+
     Route::post('/register', [AuthController::class, 'register'])
         ->middleware('throttle:register');
 
     Route::post('/login', [AuthController::class, 'login'])
         ->middleware('throttle:login');
 
-        Route::patch(
-    '/companies/{company}/verification',
-    [CompanyVerificationController::class, 'update']
-);
+    /*
+    |--------------------------------------------------------------------------
+    | Public Job Routes
+    |--------------------------------------------------------------------------
+    */
 
-    // Public Job Routes
     Route::get('/jobs', [JobPostingController::class, 'index']);
 
     Route::get('/jobs/search', [JobPostingController::class, 'search']);
 
     Route::get('/jobs/{jobPosting}', [JobPostingController::class, 'show']);
 
-    // Protected Routes
+    /*
+    |--------------------------------------------------------------------------
+    | Protected Routes
+    |--------------------------------------------------------------------------
+    */
+
     Route::middleware('auth:sanctum')->group(function () {
 
         // Authentication
         Route::post('/logout', [AuthController::class, 'logout']);
+
+        // Company Verification
+        Route::patch(
+            '/companies/{company}/verification',
+            [CompanyVerificationController::class, 'update']
+        );
 
         // Job Management
         Route::post('/jobs', [JobPostingController::class, 'store']);

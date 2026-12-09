@@ -88,10 +88,7 @@ class JobApplicationController extends ApiController
         $application->applied_at = now();
 
         $candidateProfile->applications()->save($application);
-
-        JobApplicationSubmitted::dispatch($application->id);
-
-        // Dispatch only after the application has been saved.
+// Dispatch notification after the application has been saved.
         JobApplicationSubmitted::dispatch($application->id);
 
         $application->load([

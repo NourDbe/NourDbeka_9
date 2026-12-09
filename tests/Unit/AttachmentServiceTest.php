@@ -148,4 +148,46 @@ class AttachmentServiceTest extends TestCase
 
     @unlink($tempPath);
 }
+
+public function test_it_rejects_upload_when_clamav_throws_exception(): void
+{
+    [, $profile] = $this->createProfile();
+
+    $file = UploadedFile::fake()->createWithContent(
+        'test.pdf',
+        "%PDF-1.4\nTest PDF content"
+    );
+
+    $scanner = $this->mock(FileScannerInterface::class);
+
+    $scanner->shouldReceive('scan')
+        ->once()
+        ->with($file)
+        ->andThrow(new \RuntimeException(
+            'Unable to connect to ClamAV on 127.0.0.1:3310'
+        ));
+
+    try {
+        app(AttachmentService::class)->uploadCv(
+            $file,
+            $profile,
+            null
+        );
+
+        $this->fail('Expected validation exception was not thrown.');
+    } catch (ValidationException $exception) {
+        $this->assertSame(
+            'The uploaded file could not be security scanned. Please try again later.',
+            $exception->errors()['cv'][0]
+        );
+    }
+
+    $this->assertDatabaseCount('attachments', 0);
+
+    $this->assertSame(
+        [],
+        Storage::disk('private')->allFiles()
+    );
+}
+
 }

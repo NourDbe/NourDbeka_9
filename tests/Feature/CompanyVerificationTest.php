@@ -130,4 +130,40 @@ class CompanyVerificationTest extends TestCase
 
         $this->assertDatabaseCount('audit_logs', 0);
     }
+
+    public function test_candidate_user_cannot_verify_company(): void
+{
+    $company = $this->createCompany();
+
+    $candidate = $this->createUser(UserRole::CANDIDATE);
+
+    Sanctum::actingAs($candidate);
+
+    $response = $this->patchJson(
+        "/api/v1/companies/{$company->id}/verification",
+        ['is_verified' => true]
+    );
+
+    $response->assertForbidden();
+
+    $this->assertFalse($company->fresh()->is_verified);
+
+    $this->assertDatabaseCount('audit_logs', 0);
+}
+
+public function test_guest_cannot_verify_company(): void
+{
+    $company = $this->createCompany();
+
+    $response = $this->patchJson(
+        "/api/v1/companies/{$company->id}/verification",
+        ['is_verified' => true]
+    );
+
+    $response->assertUnauthorized();
+
+    $this->assertFalse($company->fresh()->is_verified);
+
+    $this->assertDatabaseCount('audit_logs', 0);
+}
 }
