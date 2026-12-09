@@ -15,19 +15,19 @@ class AttachmentPolicy
             return true;
         }
 
-        // يجب أن يكون الملف مرفقاً بملف مرشح
-        if (! $attachment->attachable instanceof CandidateProfile) {
+        $profile = $attachment->attachable;
+
+        if (! ($profile instanceof CandidateProfile)) {
             return false;
         }
 
-        $profile = $attachment->attachable;
-
-        // المرشح يستطيع الوصول إلى ملفه فقط
+        // Candidate can access their own CV only.
         if ($user->role === UserRole::CANDIDATE) {
             return $profile->user_id === $user->id;
         }
 
-        // الشركة تستطيع الوصول إلى CV مرشح تقدم لوظيفة لديها
+        // Company can access CVs of candidates
+        // who applied to jobs belonging to that company.
         if ($user->role === UserRole::COMPANY) {
             if (! $user->company_id) {
                 return false;

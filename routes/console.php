@@ -13,3 +13,8 @@ Artisan::command('inspire', function () {
 Schedule::command('jobs:expire')
     ->dailyAt('00:05')
     ->withoutOverlapping();
+
+
+    Schedule::command('companies:weekly-digest')
+    ->weeklyOn(1, '08:00')
+    ->withoutOverlapping();

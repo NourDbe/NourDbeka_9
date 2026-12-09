@@ -9,7 +9,28 @@ class BasicFileScanner implements FileScannerInterface
 {
     public function scan(UploadedFile $file): bool
     {
-        return $file->isValid()
-            && $file->getMimeType() === 'application/pdf';
+        if (! $file->isValid()) {
+            return false;
+        }
+
+        // Verify the actual MIME type.
+        if ($file->getMimeType() !== 'application/pdf') {
+            return false;
+        }
+
+        // Verify the PDF signature.
+        $handle = fopen($file->getRealPath(), 'rb');
+
+        if ($handle === false) {
+            return false;
+        }
+
+        try {
+            $signature = fread($handle, 5);
+        } finally {
+            fclose($handle);
+        }
+
+        return $signature === '%PDF-';
     }
 }
